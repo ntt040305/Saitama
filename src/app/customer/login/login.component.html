@@ -1,0 +1,70 @@
+<div class="login-overlay" (click)="closeModal()">
+  <div class="login-modal" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h2>ĐĂNG NHẬP</h2>
+      <button (click)="closeModal()" class="close-btn">✕</button>
+    </div>
+
+    <form (ngSubmit)="onSubmit()" class="login-form">
+      <div class="form-group">
+        <label>Email *</label>
+        <input 
+          type="email" 
+          [(ngModel)]="email" 
+          name="email"
+          placeholder="your.email@example.com"
+          [disabled]="isLoading"
+          required>
+      </div>
+
+      <div class="form-group">
+        <label>Mật khẩu *</label>
+        <input 
+          type="password" 
+          [(ngModel)]="password" 
+          name="password"
+          placeholder="Nhập mật khẩu (tối thiểu 6 ký tự)"
+          [disabled]="isLoading"
+          required>
+      </div>
+
+      <div class="error-message" *ngIf="errorMessage">
+        ⚠️ {{ errorMessage }}
+      </div>
+
+      <button 
+        type="submit" 
+        class="login-btn"
+        [disabled]="isLoading">
+        {{ isLoading ? 'ĐANG ĐĂNG NHẬP...' : 'ĐĂNG NHẬP' }}
+      </button>
+    </form>
+
+    <div class="info-section">
+      <div class="role-info">
+        <h3>Phân quyền tự động:</h3>
+        <div class="role-item">
+          <span class="role-icon admin">👤</span>
+          <div class="role-text">
+            <strong>Admin</strong>
+            <p>Email có đuôi &#64;admin.saitama.vn</p>
+          </div>
+        </div>
+        <div class="role-item">
+          <span class="role-icon customer">👥</span>
+          <div class="role-text">
+            <strong>Khách hàng</strong>
+            <p>Email bình thường (Gmail, Yahoo, v.v.)</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="demo-info">
+        <p><strong>Demo Account:</strong></p>
+        <p>Admin: admin&#64;admin.saitama.vn / 123456</p>
+        <p>Customer: customer&#64;gmail.com / 123456</p>
+      </div>
+    </div>
+  </div>
+</div>
+

@@ -1,0 +1,124 @@
+<div class="dashboard">
+  <h1 class="page-title">📊 Dashboard</h1>
+
+  <!-- Stats Cards -->
+  <div class="stats-grid">
+    <div class="stat-card revenue">
+      <div class="stat-icon">💰</div>
+      <div class="stat-info">
+        <h3>Doanh thu</h3>
+        <p class="stat-value">{{ formatPrice(stats.totalRevenue) }}</p>
+        <span class="stat-change positive">+12.5% từ tháng trước</span>
+      </div>
+    </div>
+
+    <div class="stat-card orders">
+      <div class="stat-icon">🛒</div>
+      <div class="stat-info">
+        <h3>Đơn hàng</h3>
+        <p class="stat-value">{{ stats.totalOrders }}</p>
+        <span class="stat-change positive">+8.3% từ tháng trước</span>
+      </div>
+    </div>
+
+    <div class="stat-card products">
+      <div class="stat-icon">📦</div>
+      <div class="stat-info">
+        <h3>Sản phẩm</h3>
+        <p class="stat-value">{{ stats.totalProducts }}</p>
+        <span class="stat-change neutral">Tổng số sản phẩm</span>
+      </div>
+    </div>
+
+    <div class="stat-card customers">
+      <div class="stat-icon">👥</div>
+      <div class="stat-info">
+        <h3>Khách hàng</h3>
+        <p class="stat-value">{{ stats.totalCustomers }}</p>
+        <span class="stat-change positive">+15.2% từ tháng trước</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Orders & Top Products -->
+  <div class="content-grid">
+    <!-- Recent Orders -->
+    <div class="card">
+      <div class="card-header">
+        <h2>Đơn hàng gần đây</h2>
+        <a href="#" class="view-all">Xem tất cả →</a>
+      </div>
+
+      <div class="table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Mã đơn</th>
+              <th>Khách hàng</th>
+              <th>Tổng tiền</th>
+              <th>Trạng thái</th>
+              <th>Ngày</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let order of recentOrders">
+              <td class="order-id">{{ order.id }}</td>
+              <td>{{ order.customer }}</td>
+              <td class="amount">{{ formatPrice(order.total) }}</td>
+              <td>
+                <span class="status-badge" [ngClass]="getStatusClass(order.status)">
+                  {{ getStatusLabel(order.status) }}
+                </span>
+              </td>
+              <td>{{ order.date }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Top Products -->
+    <div class="card">
+      <div class="card-header">
+        <h2>Sản phẩm bán chạy</h2>
+      </div>
+
+      <div class="top-products-list">
+        <div class="product-item" *ngFor="let product of topProducts; let i = index">
+          <div class="product-rank">{{ i + 1 }}</div>
+          <div class="product-info">
+            <h4>{{ product.name }}</h4>
+            <p>Đã bán: {{ product.sold }} sản phẩm</p>
+          </div>
+          <div class="product-revenue">
+            {{ formatPrice(product.revenue) }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="quick-actions">
+    <h2>Thao tác nhanh</h2>
+    <div class="actions-grid">
+      <button class="action-btn add-product">
+        <span class="action-icon">➕</span>
+        <span>Thêm sản phẩm mới</span>
+      </button>
+      <button class="action-btn view-orders">
+        <span class="action-icon">📋</span>
+        <span>Xem đơn hàng</span>
+      </button>
+      <button class="action-btn analytics">
+        <span class="action-icon">📈</span>
+        <span>Báo cáo thống kê</span>
+      </button>
+      <button class="action-btn settings">
+        <span class="action-icon">⚙️</span>
+        <span>Cài đặt</span>
+      </button>
+    </div>
+  </div>
+</div>
+

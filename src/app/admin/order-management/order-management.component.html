@@ -1,0 +1,131 @@
+<div class="order-management">
+  <div class="page-header">
+    <h1 class="page-title">🛒 Quản lý đơn hàng</h1>
+    
+    <div class="filter-tabs">
+      <button 
+        [class.active]="selectedStatus === 'all'"
+        (click)="selectedStatus = 'all'"
+        class="filter-tab">
+        Tất cả
+      </button>
+      <button 
+        [class.active]="selectedStatus === 'pending'"
+        (click)="selectedStatus = 'pending'"
+        class="filter-tab">
+        Chờ xử lý
+      </button>
+      <button 
+        [class.active]="selectedStatus === 'processing'"
+        (click)="selectedStatus = 'processing'"
+        class="filter-tab">
+        Đang xử lý
+      </button>
+      <button 
+        [class.active]="selectedStatus === 'shipped'"
+        (click)="selectedStatus = 'shipped'"
+        class="filter-tab">
+        Đã gửi
+      </button>
+      <button 
+        [class.active]="selectedStatus === 'delivered'"
+        (click)="selectedStatus = 'delivered'"
+        class="filter-tab">
+        Đã giao
+      </button>
+    </div>
+  </div>
+
+  <!-- Orders Table -->
+  <div class="card">
+    <div class="table-container">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Mã đơn</th>
+            <th>Khách hàng</th>
+            <th>Email</th>
+            <th>Địa chỉ</th>
+            <th>Tổng tiền</th>
+            <th>Ngày đặt</th>
+            <th>Trạng thái</th>
+            <th>Thao tác</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let order of filteredOrders">
+            <td class="order-id">#ORD{{ order.id.toString().padStart(3, '0') }}</td>
+            <td>
+              <div class="customer-info">
+                <strong>{{ order.customerName }}</strong>
+              </div>
+            </td>
+            <td>{{ order.customerEmail }}</td>
+            <td>
+              <div class="address">{{ order.shippingAddress }}</div>
+            </td>
+            <td class="amount">{{ formatPrice(order.total) }}</td>
+            <td>{{ formatDate(order.date) }}</td>
+            <td>
+              <select 
+                [value]="order.status"
+                (change)="updateStatus(order, $any($event.target).value)"
+                class="status-select"
+                [ngClass]="getStatusClass(order.status)">
+                <option value="pending">Chờ xử lý</option>
+                <option value="processing">Đang xử lý</option>
+                <option value="shipped">Đã gửi</option>
+                <option value="delivered">Đã giao</option>
+              </select>
+            </td>
+            <td>
+              <button (click)="viewOrderDetails(order)" class="btn-view">
+                👁️ Chi tiết
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="empty-state" *ngIf="filteredOrders.length === 0">
+      <p>Không có đơn hàng nào</p>
+    </div>
+  </div>
+
+  <!-- Stats Summary -->
+  <div class="stats-summary">
+    <div class="summary-card">
+      <div class="summary-icon pending">⏳</div>
+      <div class="summary-info">
+        <h3>Chờ xử lý</h3>
+        <p>{{ getPendingCount() }} đơn</p>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-icon processing">⚙️</div>
+      <div class="summary-info">
+        <h3>Đang xử lý</h3>
+        <p>{{ getProcessingCount() }} đơn</p>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-icon shipped">🚚</div>
+      <div class="summary-info">
+        <h3>Đã gửi</h3>
+        <p>{{ getShippedCount() }} đơn</p>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-icon delivered">✅</div>
+      <div class="summary-info">
+        <h3>Đã giao</h3>
+        <p>{{ getDeliveredCount() }} đơn</p>
+      </div>
+    </div>
+  </div>
+</div>
+

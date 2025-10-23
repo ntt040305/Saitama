@@ -1,0 +1,100 @@
+<app-header></app-header>
+
+<div class="product-list-page">
+  <div class="container">
+    <div class="page-layout">
+      <!-- Filters Sidebar -->
+      <aside class="filters-sidebar">
+        <div class="filter-section">
+          <h3>Danh mục</h3>
+          <div class="category-filters">
+            <button 
+              *ngFor="let category of categories"
+              [class.active]="selectedCategory === category"
+              (click)="onCategoryChange(category)"
+              class="category-btn">
+              {{ category }}
+            </button>
+          </div>
+        </div>
+        
+        <div class="filter-section">
+          <h3>Khoảng giá</h3>
+          <input 
+            type="range" 
+            min="0" 
+            max="1000000" 
+            step="50000"
+            [value]="priceRange"
+            (input)="onPriceChange($event)"
+            class="price-slider">
+          <div class="price-display">
+            0đ - {{ formatPrice(priceRange) }}
+          </div>
+        </div>
+        
+        <div class="filter-section">
+          <h3>Size</h3>
+          <div class="size-filters">
+            <button class="size-btn">S</button>
+            <button class="size-btn">M</button>
+            <button class="size-btn">L</button>
+            <button class="size-btn">XL</button>
+          </div>
+        </div>
+      </aside>
+      
+      <!-- Products Grid -->
+      <main class="products-main">
+        <div class="products-header">
+          <h1>{{ selectedCategory }} <span class="count">({{ filteredProducts.length }} sản phẩm)</span></h1>
+          
+          <div class="sort-controls">
+            <label>Sắp xếp:</label>
+            <select (change)="onSortChange($event)" class="sort-select">
+              <option value="default">Mặc định</option>
+              <option value="price-asc">Giá: Thấp đến Cao</option>
+              <option value="price-desc">Giá: Cao đến Thấp</option>
+              <option value="rating">Đánh giá cao nhất</option>
+              <option value="new">Mới nhất</option>
+            </select>
+          </div>
+        </div>
+        
+        <div class="products-grid">
+          <div class="product-card" *ngFor="let product of filteredProducts">
+            <a [routerLink]="['/product', product.id]" class="product-link">
+              <div class="product-image">
+                <img [src]="product.images[0]" [alt]="product.name">
+                <div class="product-badges">
+                  <span class="badge flash-sale-badge" *ngIf="product.isFlashSale">⚡ FLASH SALE</span>
+                  <span class="badge trending-badge" *ngIf="product.isTrending">🔥 HOT</span>
+                  <span class="badge new-badge" *ngIf="product.isNew">NEW</span>
+                  <span class="badge discount-badge" *ngIf="product.discount">-{{ product.discount }}%</span>
+                </div>
+                <button class="quick-add">Thêm vào giỏ</button>
+              </div>
+              
+              <div class="product-info">
+                <h3 class="product-name">{{ product.name }}</h3>
+                <div class="product-rating">
+                  <span class="stars">⭐ {{ product.rating }}</span>
+                  <span class="reviews">({{ product.reviews }})</span>
+                </div>
+                <div class="product-prices">
+                  <span class="current-price">{{ formatPrice(product.price) }}</span>
+                  <span class="original-price" *ngIf="product.originalPrice">{{ formatPrice(product.originalPrice) }}</span>
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
+        
+        <div class="empty-state" *ngIf="filteredProducts.length === 0">
+          <p>😔 Không tìm thấy sản phẩm phù hợp</p>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+

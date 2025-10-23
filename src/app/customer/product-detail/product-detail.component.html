@@ -1,0 +1,139 @@
+<app-header></app-header>
+
+<div class="product-detail-page" *ngIf="product">
+  <div class="container">
+    <div class="product-layout">
+      <!-- Product Images -->
+      <div class="product-gallery">
+        <div class="main-image">
+          <img [src]="selectedImage" [alt]="product.name">
+          <div class="badges">
+            <span class="badge flash-sale-badge" *ngIf="product.isFlashSale">⚡ FLASH SALE</span>
+            <span class="badge discount-badge" *ngIf="product.discount">-{{ product.discount }}%</span>
+          </div>
+        </div>
+        <div class="thumbnail-images">
+          <div 
+            *ngFor="let image of product.images" 
+            class="thumbnail"
+            [class.active]="image === selectedImage"
+            (click)="selectImage(image)">
+            <img [src]="image" [alt]="product.name">
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Info -->
+      <div class="product-details">
+        <h1 class="product-title">{{ product.name }}</h1>
+        
+        <div class="product-rating">
+          <span class="stars">⭐⭐⭐⭐⭐ {{ product.rating }}</span>
+          <span class="reviews">({{ product.reviews }} đánh giá)</span>
+          <span class="sold">Đã bán: 1.2k</span>
+        </div>
+
+        <div class="price-section">
+          <div class="current-price">{{ formatPrice(product.price) }}</div>
+          <div class="original-price" *ngIf="product.originalPrice">{{ formatPrice(product.originalPrice) }}</div>
+          <div class="discount-percent" *ngIf="product.discount">-{{ product.discount }}%</div>
+        </div>
+
+        <div class="flash-sale-timer" *ngIf="product.isFlashSale">
+          <span class="timer-icon">⚡</span>
+          <span class="timer-text">FLASH SALE kết thúc trong:</span>
+          <span class="timer">02:30:45</span>
+        </div>
+
+        <div class="product-options">
+          <div class="option-group">
+            <label>Màu sắc:</label>
+            <div class="color-options">
+              <button 
+                *ngFor="let color of product.colors"
+                [class.active]="selectedColor === color"
+                (click)="selectColor(color)"
+                class="color-btn">
+                {{ color }}
+              </button>
+            </div>
+          </div>
+
+          <div class="option-group">
+            <label>Kích thước:</label>
+            <div class="size-options">
+              <button 
+                *ngFor="let size of product.sizes"
+                [class.active]="selectedSize === size"
+                (click)="selectSize(size)"
+                class="size-btn">
+                {{ size }}
+              </button>
+            </div>
+          </div>
+
+          <div class="option-group">
+            <label>Số lượng:</label>
+            <div class="quantity-selector">
+              <button (click)="decreaseQuantity()" class="qty-btn">-</button>
+              <input type="number" [value]="quantity" readonly class="qty-input">
+              <button (click)="increaseQuantity()" class="qty-btn">+</button>
+            </div>
+            <span class="stock-info">Còn {{ product.stock }} sản phẩm</span>
+          </div>
+        </div>
+
+        <div class="action-buttons">
+          <button (click)="addToCart()" class="add-to-cart-btn">
+            🛒 Thêm vào giỏ hàng
+          </button>
+          <button class="buy-now-btn" routerLink="/checkout">
+            ⚡ Mua ngay
+          </button>
+        </div>
+
+        <div class="product-features">
+          <div class="feature">
+            <span class="feature-icon">🚚</span>
+            <div class="feature-text">
+              <strong>Miễn phí vận chuyển</strong>
+              <p>Cho đơn hàng từ 299k</p>
+            </div>
+          </div>
+          <div class="feature">
+            <span class="feature-icon">🔄</span>
+            <div class="feature-text">
+              <strong>Đổi trả dễ dàng</strong>
+              <p>Trong vòng 7 ngày</p>
+            </div>
+          </div>
+          <div class="feature">
+            <span class="feature-icon">✅</span>
+            <div class="feature-text">
+              <strong>Chính hãng 100%</strong>
+              <p>Cam kết hàng thật</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product Description -->
+    <div class="product-description">
+      <h2>Thông tin sản phẩm</h2>
+      <p>{{ product.description }}</p>
+      <ul>
+        <li>Chất liệu cao cấp, thoáng mát</li>
+        <li>Form dáng hiện đại, trẻ trung</li>
+        <li>Dễ dàng phối đồ</li>
+        <li>Màu sắc bền đẹp sau nhiều lần giặt</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- Notification -->
+<div class="notification" [class.show]="showNotification">
+  ✅ Đã thêm sản phẩm vào giỏ hàng!
+</div>
+

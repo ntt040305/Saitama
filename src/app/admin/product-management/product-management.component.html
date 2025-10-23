@@ -1,0 +1,145 @@
+<div class="product-management">
+  <div class="page-header">
+    <h1 class="page-title">📦 Quản lý sản phẩm</h1>
+    <button (click)="openAddModal()" class="add-btn">
+      ➕ Thêm sản phẩm mới
+    </button>
+  </div>
+
+  <!-- Products Table -->
+  <div class="card">
+    <div class="table-container">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Hình ảnh</th>
+            <th>Tên sản phẩm</th>
+            <th>Danh mục</th>
+            <th>Giá</th>
+            <th>Kho</th>
+            <th>Trạng thái</th>
+            <th>Thao tác</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let product of products">
+            <td>
+              <div class="product-image">
+                <img [src]="product.images[0]" [alt]="product.name">
+              </div>
+            </td>
+            <td>
+              <div class="product-name">{{ product.name }}</div>
+            </td>
+            <td>
+              <span class="category-badge">{{ product.category }}</span>
+            </td>
+            <td>
+              <div class="price-info">
+                <div class="current-price">{{ formatPrice(product.price) }}</div>
+                <div class="original-price" *ngIf="product.originalPrice">{{ formatPrice(product.originalPrice) }}</div>
+              </div>
+            </td>
+            <td>
+              <span class="stock-badge" [class.low-stock]="product.stock < 20">
+                {{ product.stock }}
+              </span>
+            </td>
+            <td>
+              <div class="status-tags">
+                <span class="tag tag-new" *ngIf="product.isNew">NEW</span>
+                <span class="tag tag-trending" *ngIf="product.isTrending">HOT</span>
+                <span class="tag tag-flash" *ngIf="product.isFlashSale">FLASH</span>
+              </div>
+            </td>
+            <td>
+              <div class="action-buttons">
+                <button (click)="openEditModal(product)" class="btn-edit">✏️</button>
+                <button (click)="deleteProduct(product.id)" class="btn-delete">🗑️</button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Add/Edit Modal -->
+<div class="modal-overlay" *ngIf="showAddModal" (click)="closeModal()">
+  <div class="modal" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h2>{{ editingProduct ? 'Chỉnh sửa sản phẩm' : 'Thêm sản phẩm mới' }}</h2>
+      <button (click)="closeModal()" class="close-btn">✕</button>
+    </div>
+
+    <div class="modal-body">
+      <div class="form-group">
+        <label>Tên sản phẩm *</label>
+        <input type="text" [(ngModel)]="formData.name" placeholder="Nhập tên sản phẩm">
+      </div>
+
+      <div class="form-group">
+        <label>Mô tả *</label>
+        <textarea [(ngModel)]="formData.description" rows="3" placeholder="Mô tả sản phẩm"></textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Giá bán *</label>
+          <input type="number" [(ngModel)]="formData.price" placeholder="0">
+        </div>
+
+        <div class="form-group">
+          <label>Giá gốc</label>
+          <input type="number" [(ngModel)]="formData.originalPrice" placeholder="0">
+        </div>
+
+        <div class="form-group">
+          <label>Giảm giá (%)</label>
+          <input type="number" [(ngModel)]="formData.discount" placeholder="0">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Danh mục *</label>
+          <select [(ngModel)]="formData.category">
+            <option value="Áo">Áo</option>
+            <option value="Quần">Quần</option>
+            <option value="Váy">Váy</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Số lượng *</label>
+          <input type="number" [(ngModel)]="formData.stock" placeholder="0">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Trạng thái</label>
+        <div class="checkbox-group">
+          <label class="checkbox-label">
+            <input type="checkbox" [(ngModel)]="formData.isNew">
+            <span>Sản phẩm mới</span>
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" [(ngModel)]="formData.isTrending">
+            <span>Trending</span>
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" [(ngModel)]="formData.isFlashSale">
+            <span>Flash Sale</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button (click)="closeModal()" class="btn-cancel">Hủy</button>
+      <button (click)="saveProduct()" class="btn-save">{{ editingProduct ? 'Cập nhật' : 'Thêm mới' }}</button>
+    </div>
+  </div>
+</div>
+

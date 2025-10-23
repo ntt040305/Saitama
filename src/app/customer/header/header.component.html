@@ -1,0 +1,56 @@
+<header class="header">
+  <div class="top-banner">
+    <div class="banner-content">
+      🔥 FLASH SALE HÔM NAY - GIẢM TỚI 50% - FREESHIP CHO ĐơN TỪ 299K 🔥
+    </div>
+  </div>
+  
+  <nav class="navbar">
+    <div class="container">
+      <div class="nav-brand">
+        <a routerLink="/" class="logo">SAITAMA</a>
+      </div>
+      
+      <div class="nav-menu" [class.active]="isMenuOpen">
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Trang chủ</a>
+        <a routerLink="/products" routerLinkActive="active">Sản phẩm</a>
+        <a routerLink="/products" [queryParams]="{category: 'Áo'}">Áo</a>
+        <a routerLink="/products" [queryParams]="{category: 'Quần'}">Quần</a>
+        <a routerLink="/products" [queryParams]="{category: 'Váy'}">Váy</a>
+        <a routerLink="/products" [queryParams]="{category: 'Phụ kiện'}">Phụ kiện</a>
+        <a routerLink="/products" [queryParams]="{flashsale: 'true'}" class="flash-sale-link">⚡ Flash Sale</a>
+      </div>
+      
+      <div class="nav-actions">
+        <div class="search-box">
+          <input type="text" placeholder="Tìm kiếm sản phẩm...">
+          <button>🔍</button>
+        </div>
+        
+        <a routerLink="/cart" class="cart-icon">
+          🛒
+          <span class="cart-badge" *ngIf="cartItemCount > 0">{{ cartItemCount }}</span>
+        </a>
+
+        <!-- Login Button -->
+        <button *ngIf="!isLoggedIn" (click)="goToLogin()" class="login-btn" title="Đăng nhập">
+          👤 LOGIN
+        </button>
+
+        <!-- User Actions (when logged in) -->
+        <div *ngIf="isLoggedIn" class="user-menu">
+          <button *ngIf="isAdmin" (click)="goToAdmin()" class="admin-btn" title="Vào Admin Panel">
+            👨‍💼 ADMIN
+          </button>
+
+          <button (click)="logout()" class="logout-btn" title="Đăng xuất">
+            🚪 LOGOUT
+          </button>
+        </div>
+        
+        <button class="menu-toggle" (click)="toggleMenu()">☰</button>
+      </div>
+    </div>
+  </nav>
+</header>
+

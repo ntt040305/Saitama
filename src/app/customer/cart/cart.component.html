@@ -1,0 +1,98 @@
+<app-header></app-header>
+
+<div class="cart-page">
+  <div class="container">
+    <h1 class="page-title">🛒 Giỏ hàng của bạn</h1>
+
+    <div class="cart-layout" *ngIf="cartItems.length > 0">
+      <!-- Cart Items -->
+      <div class="cart-items">
+        <div class="cart-item" *ngFor="let item of cartItems">
+          <div class="item-image">
+            <img [src]="item.product.images[0]" [alt]="item.product.name">
+          </div>
+
+          <div class="item-details">
+            <h3 class="item-name">{{ item.product.name }}</h3>
+            <div class="item-options">
+              <span>Màu: {{ item.selectedColor }}</span>
+              <span>Size: {{ item.selectedSize }}</span>
+            </div>
+            <div class="item-price">{{ formatPrice(item.product.price) }}</div>
+          </div>
+
+          <div class="item-quantity">
+            <button (click)="updateQuantity(item, -1)" class="qty-btn">-</button>
+            <span class="qty-value">{{ item.quantity }}</span>
+            <button (click)="updateQuantity(item, 1)" class="qty-btn">+</button>
+          </div>
+
+          <div class="item-total">
+            {{ formatPrice(getItemTotal(item)) }}
+          </div>
+
+          <button (click)="removeItem(item)" class="remove-btn">🗑️</button>
+        </div>
+
+        <button (click)="clearCart()" class="clear-cart-btn">Xóa toàn bộ giỏ hàng</button>
+      </div>
+
+      <!-- Cart Summary -->
+      <div class="cart-summary">
+        <h2>Tóm tắt đơn hàng</h2>
+
+        <div class="summary-row">
+          <span>Tạm tính:</span>
+          <span>{{ formatPrice(total) }}</span>
+        </div>
+
+        <div class="summary-row">
+          <span>Phí vận chuyển:</span>
+          <span [class.free]="getShippingFee() === 0">
+            {{ getShippingFee() === 0 ? 'Miễn phí' : formatPrice(getShippingFee()) }}
+          </span>
+        </div>
+
+        <div class="free-ship-progress" *ngIf="total < 299000">
+          <div class="progress-bar">
+            <div class="progress-fill" [style.width]="(total / 299000 * 100) + '%'"></div>
+          </div>
+          <p class="progress-text">Thêm {{ formatPrice(299000 - total) }} để được freeship!</p>
+        </div>
+
+        <div class="summary-divider"></div>
+
+        <div class="summary-row total-row">
+          <span>Tổng cộng:</span>
+          <span class="total-amount">{{ formatPrice(getFinalTotal()) }}</span>
+        </div>
+
+        <button routerLink="/checkout" class="checkout-btn">
+          Thanh toán ngay
+        </button>
+
+        <a routerLink="/products" class="continue-shopping">
+          ← Tiếp tục mua sắm
+        </a>
+
+        <div class="payment-methods">
+          <p>Chúng tôi chấp nhận:</p>
+          <div class="methods">
+            <span>💳</span>
+            <span>🏦</span>
+            <span>📱</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty Cart -->
+    <div class="empty-cart" *ngIf="cartItems.length === 0">
+      <div class="empty-icon">🛒</div>
+      <h2>Giỏ hàng trống</h2>
+      <p>Hãy thêm sản phẩm vào giỏ hàng để tiếp tục mua sắm!</p>
+      <a routerLink="/products" class="shop-now-btn">Mua sắm ngay</a>
+    </div>
+  </div>
+</div>
+
